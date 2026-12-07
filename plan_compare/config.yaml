@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Plan Compare - project configuration
+# ---------------------------------------------------------------------------
+
+# Plan column headers -> internal names. The first alias found is used.
+# Only doc_no and planned_date are required.
+columns:
+  doc_no:       ["Drawing No", "Document No", "Drawing Number", "Doc No"]
+  title:        ["Title", "Drawing Title", "Description"]
+  system:       ["System", "Trade", "Discipline"]
+  planned_date: ["Planned Submission", "Planned Date", "Submission Date", "Forecast Date", "Planned"]
+
+# If the plan has no System column, the system is taken from the title using
+# these keywords (first match wins, so put specific systems first).
+systems:
+  - {system: "Core Wall Coordination", keywords: ["core wall", "column wall"]}
+  - {system: "Builders Work",          keywords: ["builders work", "bwic"]}
+  - {system: "Fire Alarm",             keywords: ["fire alarm"]}
+  - {system: "Emergency Lighting",     keywords: ["emergency light", "exit sign"]}
+  - {system: "Small Power",            keywords: ["small power"]}
+  - {system: "Lighting",               keywords: ["lighting"]}
+  - {system: "Cable Tray",             keywords: ["cable tray", "containment"]}
+  - {system: "HVAC Ductwork",          keywords: ["ductwork", "hvac"]}
+  - {system: "Drainage",               keywords: ["drainage"]}
+  - {system: "Water Supply",           keywords: ["water supply"]}
+  - {system: "Fire Fighting",          keywords: ["fire fighting", "sprinkler"]}
+
+# A date change of this many days or fewer counts as "Same date".
+tolerance_days: 0
+
+# Optional --register file (the CSV from aconex_donuts --csv) explains drawings
+# that dropped out of the new plan. Status codes -> reason text:
+register_reasons:
+  A:  "Now approved"
+  B:  "Now approved"
+  UR: "Submitted - under review"
+  C:  "Returned C - should be re-planned"
+  D:  "Rejected - should be re-planned"
