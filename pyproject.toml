@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mep-engineering-ai-toolkit"
+version = "0.1.0"
+description = "Tools for MEP coordination and construction document control: Aconex donuts, plan compare, shop drawing tracker."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "matplotlib>=3.7",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+mep-donuts = "aconex_donuts.donuts:main"
+mep-plan-compare = "plan_compare.compare:main"
+mep-sd-tracker = "sd_tracker.tracker:main"
+
+[tool.setuptools]
+packages = ["aconex_donuts", "plan_compare", "sd_tracker"]
+
+[tool.setuptools.package-data]
+aconex_donuts = ["*.yaml"]
+plan_compare = ["*.yaml"]
+sd_tracker = ["*.yaml"]
