@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# Shop Drawing Tracker - project configuration
+# ---------------------------------------------------------------------------
+
+project_name: "Sample Project"
+
+# The tracker reuses the other tools' settings, so columns, systems and
+# status rules are defined once only.
+plan_config:   "../plan_compare/config.yaml"     # how to read the plan
+aconex_config: "../aconex_donuts/config.yaml"    # how to read the Aconex export
+
+# Reporting weeks start on this day (Monday-Sunday weeks by default).
+week_start: monday
+
+# Status codes from the Aconex config, grouped for the dashboard.
+groups:
+  approved:     [A, B]
+  under_review: [UR]
+  revise:       [C]
+  rejected:     [D]
