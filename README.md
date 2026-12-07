@@ -1,5 +1,7 @@
 # MEP-Engineering-AI-Toolkit
 
+[![Tests](https://github.com/shammout77-oss/MEP-Engineering-AI-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/shammout77-oss/MEP-Engineering-AI-Toolkit/actions/workflows/tests.yml)
+
 Open-source tools for **MEP coordination, construction document control and technical reporting**,
 built from day-to-day work on large UAE projects.
 
@@ -31,6 +33,43 @@ pip install -r requirements.txt
 cd aconex_donuts
 python donuts.py ../samples/sample_export.xlsx --discipline ELV
 ```
+
+## Sample output
+
+All images below are made from the fake files in `samples/`.
+
+**Aconex Donuts**: one donut per system, per floor, and a summary table per discipline.
+
+![Aconex Donuts floor page](samples/preview_aconex_donuts_floor.png)
+
+![Aconex Donuts summary page](samples/preview_aconex_donuts_summary.png)
+
+**Plan Compare**: what moved, slipped, was added or removed between two plans.
+
+![Plan Compare summary](samples/preview_plan_compare_summary.png)
+
+**SD Tracker**: dashboard, weekly S-curve and status by system. Change the "As of" date and everything updates.
+
+![SD Tracker dashboard](samples/preview_sd_tracker_dashboard.png)
+
+## Install as a command (optional)
+
+```bash
+pip install .
+
+mep-donuts samples/sample_export.xlsx --discipline ELV
+mep-plan-compare old_plan.xlsx new_plan.xlsx
+mep-sd-tracker plan.xlsx aconex_export.xlsx --as-of 2026-11-30
+```
+
+## Tests
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest
+```
+
+The tests run all three tools on the fake sample files. They also run automatically on GitHub for every push and pull request.
 
 ## Data policy
 
