@@ -8,7 +8,7 @@ built from day-to-day work on large UAE projects.
 | Tool | What it does | Status |
 |---|---|---|
 | [**Aconex Donuts**](aconex_donuts/) | Aconex register export → floor-by-floor submittal status donuts (PDF) + summary table | ✅ Ready |
-| Recovery-plan comparer | Compare two subcontractor submission plans drawing by drawing | 🔜 Planned |
+| [**Plan Compare**](plan_compare/) | Compare two submission / recovery plans drawing by drawing → Excel (slips, removals with reasons, per-system changes) | ✅ Ready |
 | Shop-drawing tracker | Mitigation plan → register, weekly S-curve and dashboard | 🔜 Planned |
 | Snagging tracker | Room-wise MEP snag daily update | 🔜 Planned |
 
