@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------------------
+# Aconex Donuts - project configuration
+# Edit this file to reuse the tool on any project. Nothing is hard-coded
+# in the Python code.
+# ---------------------------------------------------------------------------
+
+project_name: "Sample Project"
+
+# Aconex column headers -> internal names. The first alias found is used.
+columns:
+  doc_no:   ["Document No", "Document Number", "Doc No"]
+  revision: ["Revision", "Rev"]
+  title:    ["Title", "Document Title"]
+  status:   ["Status", "Review Status"]
+  date:     ["Date Modified", "Revision Date", "Date Uploaded", "Date"]
+  file:     ["File Name", "Filename", "File"]
+
+# Floors, in the order the pages should appear.
+# Each pattern is a regular expression matched against the TITLE first,
+# then the DOCUMENT NUMBER. First match wins.
+floors:
+  - {code: B2,  patterns: ['\bB2\b', 'BASEMENT[- ]?0?2']}
+  - {code: B1,  patterns: ['\bB1\b', 'BASEMENT[- ]?0?1']}
+  - {code: LGF, patterns: ['\bLGF\b', 'LOWER GROUND']}
+  - {code: GF,  patterns: ['\bGF\b', 'GROUND FLOOR']}
+  - {code: FF,  patterns: ['\b1F\b', 'FIRST FLOOR', '-L01-']}
+  - {code: SF,  patterns: ['\b2F\b', 'SECOND FLOOR', '-L02-']}
+  - {code: RF,  patterns: ['\bRF\b', 'ROOF']}
+
+# Status categories, in legend order. Each Aconex status is matched
+# (case-insensitive regex) against "match" - first category that matches wins.
+# Tip: to count Revise & Resubmit as Rejected, move its patterns into D.
+statuses:
+  - {code: A,  label: "Approved",                 colour: "#2E7D32", match: ['^A\b', '^code a', '^approved$']}
+  - {code: B,  label: "Approved with Comments",   colour: "#9CCC65", match: ['^B\b', '^code b', 'approved with comment', 'approved as noted']}
+  - {code: C,  label: "Revise & Resubmit",        colour: "#EF6C00", match: ['^C\b', '^code c', 'revise', 'resubmit']}
+  - {code: D,  label: "Rejected",                 colour: "#C62828", match: ['^D\b', '^code d', 'reject']}
+  - {code: UR, label: "Under Review",             colour: "#FBC02D", match: ['review', 'submitted', 'pending', 'open']}
+  - {code: NA, label: "Not Applicable / Other",   colour: "#9E9E9E", match: ['.*']}
+
+# Status codes counted as "approved" in the centre percentage.
+approved_codes: [A, B]
+
+# Disciplines -> systems. Each system has title keywords (case-insensitive).
+# Systems are checked TOP TO BOTTOM inside a discipline and the first match
+# wins, so put the more specific systems first (e.g. "Core Wall Coordination"
+# before "Containment"). "exclude" stops a false match.
+disciplines:
+  Electrical:
+    - {system: "Core Wall Coordination", keywords: ["core wall", "column wall"]}
+    - {system: "Small Power",           keywords: ["small power", "power layout"]}
+    - {system: "Lighting",              keywords: ["lighting layout", "lighting"], exclude: ["emergency"]}
+    - {system: "Cable Tray",            keywords: ["cable tray"]}
+    - {system: "Containment",           keywords: ["containment", "conduit"], exclude: ["fire alarm"]}
+    - {system: "Earthing",              keywords: ["earthing"]}
+    - {system: "Lightning Protection",  keywords: ["lightning protection"]}
+  ELV:
+    - {system: "Fire Alarm",            keywords: ["fire alarm"]}
+    - {system: "PAVA",                  keywords: ["pava", "public address"]}
+    - {system: "Emergency Lighting",    keywords: ["emergency light", "exit sign"]}
+    - {system: "CCTV",                  keywords: ["cctv"]}
+    - {system: "Access Control",        keywords: ["access control"]}
+    - {system: "Structured Cabling",    keywords: ["structured cabling", "data"]}
+    - {system: "BMS",                   keywords: ["bms", "building management"]}
+  Mechanical:
+    - {system: "HVAC Ductwork",         keywords: ["ductwork", "hvac"], exclude: ["smoke"]}
+    - {system: "Smoke Extract",         keywords: ["smoke"]}
+    - {system: "Chilled Water",         keywords: ["chilled water", "chw"]}
+    - {system: "Drainage",              keywords: ["drainage"]}
+    - {system: "Water Supply",          keywords: ["water supply"]}
+    - {system: "Fire Fighting",         keywords: ["fire fighting", "sprinkler"]}
+    - {system: "Gas",                   keywords: ["gas"]}
+
+# Joined zones in one drawing ("Zone-03A & 03B") count as one item per zone.
+count_joined_zones: true

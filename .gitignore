@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- MEP toolkit: never commit real project data ---
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.png
+!samples/*.xlsx
+!samples/*.pdf
+!samples/*.png
